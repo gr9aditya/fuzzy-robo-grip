@@ -30,7 +30,9 @@ function icon(id){
   return `<svg viewBox="0 0 64 72" aria-hidden="true">${drawings[id]||drawings.box}</svg>`;
 }
 
+let objectShape = 'custom';
 function choose(profile){
+  objectShape=profile.id || 'custom';
   $('objectForm').reset();
   for(const field of $('objectForm').elements) field.removeAttribute('aria-invalid');
   $('formError').textContent='';
@@ -53,10 +55,12 @@ async function loadProfiles(){
     for(const profile of profileList){
       const button=document.createElement('button');
       button.type='button';button.className='profile';
-      button.innerHTML=`<span class="object-icon">${icon(profile.id)}</span><strong>${escapeHTML(profile.name)}</strong><span class="meta">Example profile · ${fmt(profile.mass_g,0)} g</span><span class="use">Review this object →</span>`;
-      button.addEventListener('click',()=>choose(profile));
+      button.innerHTML=`<span class="object-icon">${icon(profile.id)}</span><strong>${escapeHTML(profile.name)}</strong>`;
+      button.dataset.id=profile.id;
+      button.addEventListener('click',()=>selectSpecimen(profile));
       $('profiles').append(button);
     }
+    selectSpecimen(profileList[0]);
   }catch(error){$('chooseError').textContent=error.message+' Check that the Python app is running, then refresh.';}
 }
 
@@ -88,10 +92,7 @@ function render(r){
   $('status').className='status'+(['below_estimate','below_baseline'].includes(r.status)?' warning':'');
   $('status').textContent=r.status_text;
   if(v.limit_n!==null) $('status').textContent+=` Supplied limit: ${fmt(v.limit_n)} N total.`;
-  $('diagramName').textContent=v.name;
-  $('jaw1').textContent=fmt(r.per_finger_n,r.per_finger_n<1?3:1)+' N inward';
-  $('jaw2').textContent=fmt(r.per_finger_n,r.per_finger_n<1?3:1)+' N inward';
-  $('weight').textContent=force(r.weight_n)+' N';
+  drawGrasp($('resultScene'),objectShape,v.name,r);
   const cards=[
     ['01 / WEIGHT','Convert mass to load',`${fmt(v.mass_g/1000,3)} kg × 9.81 m/s²`,`${force(r.weight_n)} N`,'Gravity creates this downward load.'],
     ['02 / FRICTION','Find the nominal grip',`${force(r.weight_n)} N ÷ ${fmt(v.mu,3)}`,`${force(r.baseline_n)} N`,'Nominal total force from F = mg / µ, before the uncertainty allowance.'],
@@ -139,4 +140,44 @@ $('download').onclick=()=>{
   const blob=new Blob([JSON.stringify(record,null,2)],{type:'application/json'});
   const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='griplab-calculation.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 };
+let benchProfile;
+let previewRequest = 0;
+function selectSpecimen(profile) {
+  benchProfile=profile;
+  $('benchName').textContent=profile.name;
+  $('benchMass').textContent=profile.mass_g+' g';
+  $('benchMu').value=profile.mu;
+  $('reviewPreset').disabled=false;
+  for (const button of $('profiles').children) {
+    button.setAttribute('aria-pressed', String(button.dataset.id===profile.id));
+  }
+  refreshBench();
+}
+async function refreshBench() {
+  if (!benchProfile) return;
+  const request=++previewRequest;
+  const mu=Number($('benchMu').value);
+  $('muReadout').value=fmt(mu);
+  const scene=$('benchScene');
+  scene.setAttribute('aria-busy','true');
+  try {
+    const response=await fetch('/api/calculate',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({...benchProfile,mu,mass_uncertainty_pct:10,friction_uncertainty_pct:25})
+    });
+    if (!response.ok) throw new Error('Could not calculate this grip.');
+    const result=await response.json();
+    if (request!==previewRequest) return;
+    drawGrasp(scene,benchProfile.id,benchProfile.name,result);
+    $('benchTotal').textContent=force(result.total_n)+' N';
+  } catch (error) {
+    if (request!==previewRequest) return;
+    scene.textContent=error.message;
+    $('benchTotal').textContent='—';
+  } finally {
+    if (request===previewRequest) scene.setAttribute('aria-busy','false');
+  }
+}
+$('benchMu').oninput=refreshBench;
+$('reviewPreset').onclick=()=>choose({...benchProfile,mu:Number($('benchMu').value)});
 loadProfiles();

@@ -39,7 +39,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == '/api/profiles':
             self.send(200, profiles())
             return
-        assets = {'/': ('index.html', 'text/html'), '/app.js': ('app.js', 'text/javascript'), '/style.css': ('style.css', 'text/css')}
+        assets = {'/grasp.js': ('grasp.js', 'text/javascript'), '/': ('index.html', 'text/html'), '/app.js': ('app.js', 'text/javascript'), '/style.css': ('style.css', 'text/css')}
         if self.path not in assets:
             self.send(404, {'error': 'Not found.'})
             return

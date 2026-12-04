@@ -22,7 +22,13 @@ The browser opens at **http://127.0.0.1:8876**. Python 3.9 or later is recommend
 - Open the server address, not `index.html` directly: calculations run in Python through the local server.
 - The server binds only to the local computer. It does not publish the application online.
 
-## Two-minute midterm demonstration
+## Explore the grasp
+
+Switch between the empty glass, filled glass, phone and box. Select **Open jaws** and **Close jaws** to see where the pads make contact. Orange arrows show inward grip, green arrows show upward friction, and the blue arrow shows weight. Under the symmetric static model, each contact supports half the weight. The three forces share a scale within each drawing.
+
+Move **Contact friction** toward **Slipperier** to see the inward force increase for the same weight. Select **Review assumptions** to edit mass and uncertainty bounds or enter a force limit. The results view draws the forces for your submitted inputs. A custom object uses a generic outline.
+
+## Two-minute demonstration
 
 1. **Choose “Empty drinking glass.”** Explain that this selects an editable example profile, not a recognized real object.
 2. **Review the assumptions:** mass **250 g**, friction coefficient **0.40**, possible mass increase **10%**, possible friction reduction **25%**. Leave the allowable force blank. The example values are assumptions, not measured specifications.

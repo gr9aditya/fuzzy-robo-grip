@@ -4,3 +4,49 @@ h1,.held-object,.formula-box { overflow-wrap:anywhere; }
 .review-layout>*,.result-layout>*,.trace-grid>* { min-width:0; }
 #matrix { overflow-x:auto; }
 @media(max-width:520px) { header{padding:0 18px;gap:10px} header .brand{font-size:21px;gap:8px} header .brandmark{width:32px;height:34px;font-size:22px;line-height:29px} header .pill{font-size:8px;padding:4px 8px;letter-spacing:.5px} }
+
+.bench-intro .lead { margin-bottom: 24px; }
+.workbench { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(290px,1fr); overflow:hidden; border:1px solid var(--line); border-radius:18px; background:white; margin-bottom:22px; }
+.bench-view,.result-scene { background:#173538; color:#eef6ef; min-width:0; }
+.bench-title { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:23px 26px 0; }
+.bench-title h2,.result-scene h2 {font-size:22px; font-weight:600;}
+.bench-title>span {font:13px Consolas,monospace; color:#c9e1d3;}
+.rig {margin:14px 0 0; padding:0 18px 15px; background-image:radial-gradient(#456260 0.8px,transparent 0.9px);background-size:15px 15px;}
+.rig-heading {display:flex;align-items:center;justify-content:space-between;color:#c4d8cf;font:12px Consolas,monospace;}
+.cycle {background:#234446;color:#fff;border:1px solid #6c8885;border-radius:6px;padding:7px 12px;font:600 12px 'Segoe UI',sans-serif;}
+.rig-art {display:block;width:100%;max-height:295px;margin:auto;}
+.axis {stroke:#68817b;stroke-dasharray:3 7;stroke-width:1;}
+.finger {transition:transform .55s cubic-bezier(.3,0,.2,1);}
+.finger.left {transform:translateX(var(--left-pad));}
+.finger.right {transform:translateX(var(--right-pad));}
+.rig[data-closed=false] .left {transform:translateX(calc(var(--left-pad) - 39px));}
+.rig[data-closed=false] .right {transform:translateX(calc(var(--right-pad) + 39px));}
+.contact-arrows {transition:opacity .2s .38s;}
+.rig[data-closed=false] .contact-arrows {opacity:0;transition-delay:0s;}
+.rig-caption {font-size:13px;text-align:center;color:#dfede3;}
+.force-key {display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #456360;background:#1c3c3e;padding:15px 8px;}
+.force-key div {text-align:center; min-width:0;}
+.force-key div+div {border-left:1px solid #456360;}
+.force-key b {font-size:16px;font-variant-numeric:tabular-nums;}
+.force-key span {margin-right:5px;font-weight:bold;}
+.force-key small {font-size:11px;color:#cedfd6;margin-top:2px;}
+.grip-key {color:#ffae78;}.friction-key {color:#88e4b0;}.gravity-key {color:#8ccaff;}
+.bench-controls {padding:24px;align-self:center;}
+.bench-controls .profile-grid {grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 20px;}
+.bench-controls .profile {display:flex;align-items:center;flex-direction:row;gap:8px;min-height:50px;padding:8px;border-radius:8px;}
+.bench-controls .profile:hover {transform:none;}
+.bench-controls .profile[aria-pressed=true] {background:#e7f2ec;border-color:#367b63;}
+.bench-controls .object-icon,.bench-controls .object-icon svg {height:32px;width:28px;margin:0;flex-shrink:0;}
+.bench-controls .profile strong {font-size:13px;}
+.bench-controls label {display:flex;justify-content:space-between;font-size:14px;}
+.bench-controls output {font-family:Consolas,monospace;color:var(--green);}
+.bench-controls input[type=range] {padding:0;accent-color:var(--green);}
+.range-ends {display:flex;justify-content:space-between;color:var(--muted);font-size:11px;}
+.bench-estimate {display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-top:1px solid var(--line);margin-top:18px;padding-top:14px;font-size:13px;}
+.bench-estimate strong {font-size:25px;letter-spacing:-1px;color:var(--green);}
+.bench-note {font-size:12px;color:var(--muted);margin:7px 0 15px;}
+.result-scene {border-radius:15px;overflow:hidden;}
+.result-scene h2 {padding:20px 22px 0;}
+@media(max-width:760px){.workbench{grid-template-columns:1fr;}.bench-controls{padding:19px;}.rig-art{max-height:245px;}.bench-title{padding:18px 18px 0;}}
+@media(prefers-reduced-motion:reduce){.contact-arrows,.finger{transition:none!important;}}
+

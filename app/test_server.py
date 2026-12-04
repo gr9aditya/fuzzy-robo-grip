@@ -51,7 +51,7 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(self.request('POST', '/api/calculate', '{}', {'Origin':'https://example.com'})[0], 403)
 
     def test_assets_and_path_boundary(self):
-        for path in ('/', '/style.css', '/app.js'):
+        for path in ('/', '/style.css', '/app.js', '/grasp.js'):
             status, body = self.request('GET', path)
             self.assertEqual(status, 200)
             self.assertTrue(body)
