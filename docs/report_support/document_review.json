@@ -1,0 +1,21 @@
+{
+  "pages": 15,
+  "figures": 5,
+  "tables": 7,
+  "evaluation_tests_passed": 8,
+  "saved_prediction_rows_verified": 14942,
+  "word_sha256": "139fe7a72516016aebc6f380c63961ad9eabe6c73265d12a8d948ba0566da0d5",
+  "pdf_sha256": "17ed1ee19d7557cd26114e14a856efc83a89c0c232f34c88f57beca50ccfd2e9",
+  "original_template_sha256": "fb0ceaf00bb92c4cbdf8d46a5947363b92d02b4089072204ca10fe1cbee80675",
+  "checks": [
+    "Rendered all pages and inspected contact sheets",
+    "Fixed extra-page spill and formula rendering",
+    "Verified no dummy survey values or obsolete benchmark results",
+    "Confirmed 20 survey cases and five embedded images",
+    "Verified primary references and DOI links"
+  ],
+  "known_evidence_limits": [
+    "One anonymous human session; recruitment not recorded",
+    "Tree rerun differs from supplied saved predictions; fuzzy classifications reproduce"
+  ]
+}

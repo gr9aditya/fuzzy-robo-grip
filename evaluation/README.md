@@ -13,7 +13,36 @@ events for a spool of solder, a brush, and a screwdriver.
 > motor command, and slip/success labels). This implementation uses the linked
 > dataset for the related task it actually supports: tactile slip detection.
 
-## Run
+## Run in a dev container
+
+Install Docker (Docker Desktop on macOS/Windows) and the
+[VS Code Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers).
+Start Docker, open this **`evaluation` folder** in VS Code, and run
+**Dev Containers: Reopen in Container** from the Command Palette.
+
+The container uses Python 3.12 and automatically installs `requirements.txt`.
+It configures headless plotting, Python test discovery, and forwarding for the
+Streamlit survey on port 8501. The evaluation folder is mounted from your
+machine, so downloaded datasets, figures, and survey responses persist when
+the container is rebuilt. The first setup requires internet access to download
+the image and Python packages.
+
+Run these commands in the container terminal:
+
+```bash
+python -m unittest discover -v
+python train_decision_tree.py
+python plot_evaluation.py
+python -m streamlit run survey_app.py
+```
+
+After Streamlit starts, open `http://localhost:8501` or use the forwarded port
+in VS Code's **Ports** panel. Stop the server with `Ctrl+C`.
+Training downloads the dataset on its first run, as described below. If you
+change `requirements.txt`, rerun `python -m pip install --user -r requirements.txt`
+in the container or run **Dev Containers: Rebuild Container**.
+
+## Run locally
 
 The project uses Python 3.12. Install the dependencies and run the comparison:
 

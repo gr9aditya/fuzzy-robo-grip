@@ -1,0 +1,472 @@
+{
+  "dataset": "evaluation/data/slipDataset_SpoolSolder_tactile.h5",
+  "dataset_sha256": "a8c4f14e71c0b4d7da738997c965e745f75123fea7f5c6d338810ba4adfdeeff",
+  "samples": 90053,
+  "experiments": 30,
+  "splits": {
+    "train": {
+      "samples": 58530,
+      "experiments": 18,
+      "slip": 12297,
+      "no_slip": 46233,
+      "groups": [
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose1/Exp1",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose1/Exp10",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose1/Exp2",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose1/Exp3",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose1/Exp4",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose1/Exp7",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose2/Exp1",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose2/Exp10",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose2/Exp3",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose2/Exp4",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose2/Exp8",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose3/Exp1",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose3/Exp10",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose3/Exp2",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose3/Exp4",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose3/Exp5",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose3/Exp6",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose3/Exp8"
+      ]
+    },
+    "validation": {
+      "samples": 16581,
+      "experiments": 6,
+      "slip": 3102,
+      "no_slip": 13479,
+      "groups": [
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose1/Exp5",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose1/Exp6",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose2/Exp2",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose2/Exp6",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose2/Exp9",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose3/Exp9"
+      ]
+    },
+    "test": {
+      "samples": 14942,
+      "experiments": 6,
+      "slip": 4496,
+      "no_slip": 10446,
+      "groups": [
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose1/Exp8",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose1/Exp9",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose2/Exp5",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose2/Exp7",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose3/Exp3",
+        "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose3/Exp7"
+      ]
+    }
+  },
+  "fuzzy_feature_min": [
+    1.8361924147503577,
+    6.579428625819388e-05
+  ],
+  "fuzzy_feature_max": [
+    1.9948777712238401,
+    0.0019845365244218214
+  ],
+  "tree_depth": 4,
+  "tree_leaves": 14,
+  "models": {
+    "decision_tree": {
+      "test": {
+        "threshold": 0.5012424002216966,
+        "accuracy": 0.5524695489225003,
+        "balanced_accuracy": 0.5862384408069155,
+        "precision": 0.3668085106382979,
+        "recall": 0.671040925266904,
+        "f1": 0.47433377879097555,
+        "average_precision": 0.31811283984383676,
+        "roc_auc": 0.5610213950682139
+      },
+      "rerun_test": {
+        "threshold": 0.5417183993330763,
+        "accuracy": 0.5723464061036005,
+        "balanced_accuracy": 0.5342591419147311,
+        "precision": 0.3377869133264817,
+        "recall": 0.4386120996441281,
+        "f1": 0.38165279659376816,
+        "average_precision": 0.3272887909596395,
+        "roc_auc": 0.5771087585331238
+      },
+      "rerun_max_score_difference": 0.3000375455627866,
+      "rerun_prediction_disagreements": 2387,
+      "validation": {
+        "threshold": 0.5417183993330763,
+        "accuracy": 0.586273445509921,
+        "balanced_accuracy": 0.5713054894618651,
+        "precision": 0.23734973441431367,
+        "recall": 0.5473887814313346,
+        "f1": 0.33112324492979717,
+        "average_precision": 0.2056022308989419,
+        "roc_auc": 0.4881184543389581
+      },
+      "confusion_matrix": [
+        [
+          5238,
+          5208
+        ],
+        [
+          1479,
+          3017
+        ]
+      ],
+      "test_score_range": [
+        0.18774745785598296,
+        0.9914337880953356
+      ]
+    },
+    "mamdani_fuzzy": {
+      "test": {
+        "threshold": 0.16580546996215564,
+        "accuracy": 0.7035202784098514,
+        "balanced_accuracy": 0.5566220753674379,
+        "precision": 0.5203452527743526,
+        "recall": 0.18772241992882563,
+        "f1": 0.2759071592023537,
+        "average_precision": 0.35533311806810286,
+        "roc_auc": 0.5333235345920692
+      },
+      "rerun_test": {
+        "threshold": 0.16580546996215564,
+        "accuracy": 0.7035202784098514,
+        "balanced_accuracy": 0.5566220753674379,
+        "precision": 0.5203452527743526,
+        "recall": 0.18772241992882563,
+        "f1": 0.2759071592023537,
+        "average_precision": 0.35533311806810286,
+        "roc_auc": 0.5333235345920692
+      },
+      "rerun_max_score_difference": 3.3306690738754696e-16,
+      "rerun_prediction_disagreements": 0,
+      "validation": {
+        "threshold": 0.16580546996215564,
+        "accuracy": 0.832941318376455,
+        "balanced_accuracy": 0.6957228258069756,
+        "precision": 0.5632621951219512,
+        "recall": 0.4764667956157318,
+        "f1": 0.5162417045057632,
+        "average_precision": 0.39138353106317314,
+        "roc_auc": 0.7155239310341102
+      },
+      "confusion_matrix": [
+        [
+          9668,
+          778
+        ],
+        [
+          3652,
+          844
+        ]
+      ],
+      "test_score_range": [
+        0.16333333333333333,
+        0.8366666666666666
+      ]
+    }
+  },
+  "survey_sessions": [
+    {
+      "file": "evaluation/results/survey_responses/57a978b5f75f48f797452ec8e94150d5.csv",
+      "scores": {
+        "participant_accuracy": 0.47058823529411764,
+        "participant_balanced_accuracy": 0.4930555555555556,
+        "decision_tree_accuracy": 0.65,
+        "decision_tree_balanced_accuracy": 0.6499999999999999,
+        "mamdani_fuzzy_accuracy": 0.5,
+        "mamdani_fuzzy_balanced_accuracy": 0.5,
+        "participant_unsure_rate": 0.15
+      },
+      "definite_count": 17,
+      "human_correct": 8,
+      "matched_model_accuracy": {
+        "decision_tree": 0.6470588235294118,
+        "mamdani_fuzzy": 0.47058823529411764
+      },
+      "confidence_values": [
+        3
+      ],
+      "experiments": 5,
+      "rows": [
+        {
+          "participant_id": "57a978b5f75f48f797452ec8e94150d5",
+          "case_number": "1",
+          "sample_index": "78548",
+          "shear_normal_index": "0.8056246256091657",
+          "shear_change_index": "0.12282194779657889",
+          "human_answer": "1",
+          "confidence_1_to_5": "3",
+          "true_slip": "1",
+          "decision_tree_prediction": "1",
+          "mamdani_fuzzy_prediction": "0",
+          "experiment": "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose3/Exp7"
+        },
+        {
+          "participant_id": "57a978b5f75f48f797452ec8e94150d5",
+          "case_number": "2",
+          "sample_index": "49319",
+          "shear_normal_index": "0.8053722598596957",
+          "shear_change_index": "0.014689270476582904",
+          "human_answer": "",
+          "confidence_1_to_5": "3",
+          "true_slip": "0",
+          "decision_tree_prediction": "0",
+          "mamdani_fuzzy_prediction": "0",
+          "experiment": "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose2/Exp7"
+        },
+        {
+          "participant_id": "57a978b5f75f48f797452ec8e94150d5",
+          "case_number": "3",
+          "sample_index": "79141",
+          "shear_normal_index": "0.7497474051951691",
+          "shear_change_index": "0.046895575444565775",
+          "human_answer": "0",
+          "confidence_1_to_5": "3",
+          "true_slip": "0",
+          "decision_tree_prediction": "0",
+          "mamdani_fuzzy_prediction": "0",
+          "experiment": "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose3/Exp7"
+        },
+        {
+          "participant_id": "57a978b5f75f48f797452ec8e94150d5",
+          "case_number": "4",
+          "sample_index": "52493",
+          "shear_normal_index": "0.8420129137891735",
+          "shear_change_index": "0.45676637855100966",
+          "human_answer": "0",
+          "confidence_1_to_5": "3",
+          "true_slip": "0",
+          "decision_tree_prediction": "1",
+          "mamdani_fuzzy_prediction": "1",
+          "experiment": "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose2/Exp7"
+        },
+        {
+          "participant_id": "57a978b5f75f48f797452ec8e94150d5",
+          "case_number": "5",
+          "sample_index": "50529",
+          "shear_normal_index": "0.6673894430043823",
+          "shear_change_index": "0.03466439379109432",
+          "human_answer": "0",
+          "confidence_1_to_5": "3",
+          "true_slip": "0",
+          "decision_tree_prediction": "1",
+          "mamdani_fuzzy_prediction": "0",
+          "experiment": "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose2/Exp7"
+        },
+        {
+          "participant_id": "57a978b5f75f48f797452ec8e94150d5",
+          "case_number": "6",
+          "sample_index": "32941",
+          "shear_normal_index": "0.706508558503545",
+          "shear_change_index": "0.09702212983606509",
+          "human_answer": "0",
+          "confidence_1_to_5": "3",
+          "true_slip": "0",
+          "decision_tree_prediction": "1",
+          "mamdani_fuzzy_prediction": "0",
+          "experiment": "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose1/Exp8"
+        },
+        {
+          "participant_id": "57a978b5f75f48f797452ec8e94150d5",
+          "case_number": "7",
+          "sample_index": "30651",
+          "shear_normal_index": "0.7621596360200521",
+          "shear_change_index": "0.045179932703104025",
+          "human_answer": "0",
+          "confidence_1_to_5": "3",
+          "true_slip": "0",
+          "decision_tree_prediction": "0",
+          "mamdani_fuzzy_prediction": "0",
+          "experiment": "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose1/Exp8"
+        },
+        {
+          "participant_id": "57a978b5f75f48f797452ec8e94150d5",
+          "case_number": "8",
+          "sample_index": "32245",
+          "shear_normal_index": "0.7691241365590702",
+          "shear_change_index": "0.02489543137966136",
+          "human_answer": "0",
+          "confidence_1_to_5": "3",
+          "true_slip": "1",
+          "decision_tree_prediction": "0",
+          "mamdani_fuzzy_prediction": "0",
+          "experiment": "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose1/Exp8"
+        },
+        {
+          "participant_id": "57a978b5f75f48f797452ec8e94150d5",
+          "case_number": "9",
+          "sample_index": "52533",
+          "shear_normal_index": "0.8434098051078999",
+          "shear_change_index": "0.19318094893634846",
+          "human_answer": "",
+          "confidence_1_to_5": "3",
+          "true_slip": "0",
+          "decision_tree_prediction": "1",
+          "mamdani_fuzzy_prediction": "0",
+          "experiment": "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose2/Exp7"
+        },
+        {
+          "participant_id": "57a978b5f75f48f797452ec8e94150d5",
+          "case_number": "10",
+          "sample_index": "49427",
+          "shear_normal_index": "0.8033107572335327",
+          "shear_change_index": "0.024339338676275957",
+          "human_answer": "1",
+          "confidence_1_to_5": "3",
+          "true_slip": "0",
+          "decision_tree_prediction": "0",
+          "mamdani_fuzzy_prediction": "0",
+          "experiment": "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose2/Exp7"
+        },
+        {
+          "participant_id": "57a978b5f75f48f797452ec8e94150d5",
+          "case_number": "11",
+          "sample_index": "79769",
+          "shear_normal_index": "0.6377575568972902",
+          "shear_change_index": "0.06008862955477106",
+          "human_answer": "",
+          "confidence_1_to_5": "3",
+          "true_slip": "1",
+          "decision_tree_prediction": "1",
+          "mamdani_fuzzy_prediction": "0",
+          "experiment": "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose3/Exp7"
+        },
+        {
+          "participant_id": "57a978b5f75f48f797452ec8e94150d5",
+          "case_number": "12",
+          "sample_index": "32032",
+          "shear_normal_index": "0.7386404213630343",
+          "shear_change_index": "0.012441296788234591",
+          "human_answer": "0",
+          "confidence_1_to_5": "3",
+          "true_slip": "1",
+          "decision_tree_prediction": "0",
+          "mamdani_fuzzy_prediction": "0",
+          "experiment": "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose1/Exp8"
+        },
+        {
+          "participant_id": "57a978b5f75f48f797452ec8e94150d5",
+          "case_number": "13",
+          "sample_index": "33615",
+          "shear_normal_index": "0.7490430929742847",
+          "shear_change_index": "0.3934470437326031",
+          "human_answer": "0",
+          "confidence_1_to_5": "3",
+          "true_slip": "1",
+          "decision_tree_prediction": "1",
+          "mamdani_fuzzy_prediction": "1",
+          "experiment": "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose1/Exp8"
+        },
+        {
+          "participant_id": "57a978b5f75f48f797452ec8e94150d5",
+          "case_number": "14",
+          "sample_index": "49481",
+          "shear_normal_index": "0.8036496285036187",
+          "shear_change_index": "0.02229823708109731",
+          "human_answer": "0",
+          "confidence_1_to_5": "3",
+          "true_slip": "0",
+          "decision_tree_prediction": "0",
+          "mamdani_fuzzy_prediction": "0",
+          "experiment": "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose2/Exp7"
+        },
+        {
+          "participant_id": "57a978b5f75f48f797452ec8e94150d5",
+          "case_number": "15",
+          "sample_index": "80726",
+          "shear_normal_index": "0.9328540869426631",
+          "shear_change_index": "0.0859023089716655",
+          "human_answer": "0",
+          "confidence_1_to_5": "3",
+          "true_slip": "1",
+          "decision_tree_prediction": "1",
+          "mamdani_fuzzy_prediction": "0",
+          "experiment": "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose3/Exp7"
+        },
+        {
+          "participant_id": "57a978b5f75f48f797452ec8e94150d5",
+          "case_number": "16",
+          "sample_index": "65710",
+          "shear_normal_index": "0.8452515144553574",
+          "shear_change_index": "0.08728849502228292",
+          "human_answer": "0",
+          "confidence_1_to_5": "3",
+          "true_slip": "1",
+          "decision_tree_prediction": "1",
+          "mamdani_fuzzy_prediction": "0",
+          "experiment": "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose3/Exp3"
+        },
+        {
+          "participant_id": "57a978b5f75f48f797452ec8e94150d5",
+          "case_number": "17",
+          "sample_index": "34311",
+          "shear_normal_index": "0.84532449195638",
+          "shear_change_index": "0.04180802618032344",
+          "human_answer": "0",
+          "confidence_1_to_5": "3",
+          "true_slip": "1",
+          "decision_tree_prediction": "0",
+          "mamdani_fuzzy_prediction": "0",
+          "experiment": "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose1/Exp9"
+        },
+        {
+          "participant_id": "57a978b5f75f48f797452ec8e94150d5",
+          "case_number": "18",
+          "sample_index": "80517",
+          "shear_normal_index": "0.9289410548913319",
+          "shear_change_index": "0.046505592903758684",
+          "human_answer": "0",
+          "confidence_1_to_5": "3",
+          "true_slip": "1",
+          "decision_tree_prediction": "1",
+          "mamdani_fuzzy_prediction": "0",
+          "experiment": "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose3/Exp7"
+        },
+        {
+          "participant_id": "57a978b5f75f48f797452ec8e94150d5",
+          "case_number": "19",
+          "sample_index": "30093",
+          "shear_normal_index": "0.7991027949912964",
+          "shear_change_index": "0.018215492218944494",
+          "human_answer": "0",
+          "confidence_1_to_5": "3",
+          "true_slip": "0",
+          "decision_tree_prediction": "0",
+          "mamdani_fuzzy_prediction": "0",
+          "experiment": "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose1/Exp8"
+        },
+        {
+          "participant_id": "57a978b5f75f48f797452ec8e94150d5",
+          "case_number": "20",
+          "sample_index": "65851",
+          "shear_normal_index": "0.6403482895736836",
+          "shear_change_index": "0.19785009409418697",
+          "human_answer": "0",
+          "confidence_1_to_5": "3",
+          "true_slip": "1",
+          "decision_tree_prediction": "1",
+          "mamdani_fuzzy_prediction": "0",
+          "experiment": "slipDataset_SpoolSolder_tactile/GGCNN2/SpoolSolder/Pose3/Exp3"
+        }
+      ]
+    }
+  ],
+  "versions": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "scikit-learn": "1.7.2",
+    "h5py": "3.15.1",
+    "matplotlib": "3.10.6",
+    "streamlit": "1.51.0"
+  },
+  "source_hashes": {
+    "evaluation/train_decision_tree.py": "883490ccf42f1a1ce7c3e49d5a536f58b908aed74e35cdf6feef41405107029e",
+    "evaluation/survey_app.py": "09e44a19e8a96038d64cee7565eb37d4b57d91c8f60f78923037b127d62adf18",
+    "evaluation/plot_evaluation.py": "854e3f6f0835f71184e71d406dcfa6caffd936dfe5ad30aec2fef12682543bff",
+    "evaluation/results/metrics.csv": "cb3d2559a718247435c4e3cc2c6d33179937501e7502bf5d8efb7ce923edf0a7",
+    "evaluation/results/test_predictions.csv": "97aeb983f21bc4f9bbf24ddc1507958380c0e21c476e589547dd01c228030fff"
+  }
+}

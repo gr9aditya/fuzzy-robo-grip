@@ -27,7 +27,7 @@ METRICS = (
     ("recall", "Recall"),
     ("f1", "F1 score"),
     ("balanced_accuracy", "Balanced accuracy"),
-    ("average_precision", "PR-AUC"),
+    ("average_precision", "Average precision"),
     ("roc_auc", "ROC-AUC"),
 )
 
@@ -149,10 +149,13 @@ def plot_confusion_matrices(
     figure, axes = plt.subplots(
         1, len(model_data), figsize=(10.5, 4.8), layout="constrained"
     )
+    matrices = {
+        name: confusion_matrix(labels, data[:, 1].astype(np.int8), labels=[0, 1])
+        for name, data in model_data.items()
+    }
+    color_max = max(matrix.max() for matrix in matrices.values())
     image = None
-    for axis, (model_name, data) in zip(axes, model_data.items(), strict=True):
-        predictions = data[:, 1].astype(np.int8)
-        matrix = confusion_matrix(labels, predictions, labels=[0, 1])
+    for axis, (model_name, matrix) in zip(axes, matrices.items(), strict=True):
         row_totals = matrix.sum(axis=1, keepdims=True)
         row_percentages = np.divide(
             matrix,
@@ -160,7 +163,7 @@ def plot_confusion_matrices(
             out=np.zeros_like(matrix, dtype=float),
             where=row_totals != 0,
         )
-        image = axis.imshow(matrix, cmap="Blues", vmin=0)
+        image = axis.imshow(matrix, cmap="Blues", vmin=0, vmax=color_max)
         for row in range(2):
             for column in range(2):
                 count = matrix[row, column]
@@ -171,7 +174,7 @@ def plot_confusion_matrices(
                     f"{count:,}\n({percentage:.1f}%)",
                     ha="center",
                     va="center",
-                    color="white" if count > matrix.max() * 0.55 else "#222222",
+                    color="white" if count > color_max * 0.55 else "#222222",
                     fontsize=11,
                 )
         axis.set(

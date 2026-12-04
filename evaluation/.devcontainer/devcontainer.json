@@ -1,0 +1,39 @@
+{
+  "name": "Tactile Slip Evaluation (Python 3.12)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/evaluation,type=bind",
+  "workspaceFolder": "/workspaces/evaluation",
+  "remoteUser": "vscode",
+  "postCreateCommand": "python -m pip install --user -r requirements.txt",
+  "containerEnv": {
+    "MPLBACKEND": "Agg",
+    "PYTHONUNBUFFERED": "1",
+    "STREAMLIT_SERVER_ADDRESS": "0.0.0.0",
+    "STREAMLIT_SERVER_HEADLESS": "true",
+    "STREAMLIT_BROWSER_GATHER_USAGE_STATS": "false"
+  },
+  "remoteEnv": {
+    "PATH": "/home/vscode/.local/bin:${containerEnv:PATH}"
+  },
+  "forwardPorts": [8501],
+  "portsAttributes": {
+    "8501": {
+      "label": "Tactile slip survey",
+      "onAutoForward": "notify"
+    }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python",
+        "python.testing.unittestEnabled": true,
+        "python.testing.pytestEnabled": false,
+        "python.testing.unittestArgs": ["-v", "-s", ".", "-p", "test_*.py"]
+      }
+    }
+  }
+}
