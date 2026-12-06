@@ -1,5 +1,8 @@
 # Tactile slip detection: decision tree vs. Mamdani fuzzy system
 
+**View this evaluation in GripLab.** From the repository root, run `python app/server.py` and open **Tactile slip evaluation**. Inspect the saved decisions for each grasp, or install the dependencies below to score two raw-derived tactile features with the fitted Mamdani model. The viewer and training pipeline use the same results and classifier.
+
+
 This project compares two ways to classify **slip vs. no slip** from the real
 uSkin tactile data in the
 [ARQ-CRISP slip detection dataset](https://github.com/ARQ-CRISP/slip_detection_dataset_2021).

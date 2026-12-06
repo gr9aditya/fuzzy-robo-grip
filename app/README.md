@@ -2,7 +2,7 @@
 
 A small Python application with a local browser interface. It starts with an object, asks you to review its assumptions, and explains the calculation behind an estimated grip force.
 
-**No GPU, Isaac Sim, internet connection, or third-party Python packages are required.** This version estimates a stationary grasp. It does not control a robot or simulate motion.
+The grip estimator and saved-recording viewer run offline using Python’s standard library. This version estimates a stationary grasp. It does not control a robot or simulate motion.
 
 ## Run the app
 
@@ -27,6 +27,10 @@ The browser opens at **http://127.0.0.1:8876**. Python 3.9 or later is recommend
 Switch between the empty glass, filled glass, phone and box. Select **Open jaws** and **Close jaws** to see where the pads make contact. Orange arrows show inward grip, green arrows show upward friction, and the blue arrow shows weight. Under the symmetric static model, each contact supports half the weight. The three forces share a scale within each drawing.
 
 Move **Contact friction** toward **Slipperier** to see the inward force increase for the same weight. Select **Review assumptions** to edit mass and uncertainty bounds or enter a force limit. The results view draws the forces for your submitted inputs. A custom object uses a generic outline.
+
+## Explore the tactile evaluation
+
+Select **Tactile slip evaluation**, choose a spool grasp and move the sample slider. Compare the reference slip label, each classifier’s score and cutoff, and the outcome. The summary uses every retained sample in the selected grasp. **Score a new tactile sample** calls the original fitted Mamdani classifier. For live scoring, install `evaluation/requirements.txt` from the project root using Python 3.12, then launch GripLab in that environment. The compact app ZIP includes the evaluation files under its own evaluation folder.
 
 ## Two-minute demonstration
 
@@ -125,7 +129,7 @@ Run the computational checks from this folder:
 python -m unittest -v
 ```
 
-The 12 tests cover the worked example, rule anchors, membership coverage, the analytical bound comparison, monotonicity, mass/friction scaling, total/per-finger convention, limit boundaries, invalid inputs, profile handling, and local HTTP integration. Supported mass range is 1–20,000 g; friction coefficient is 0.05–1.50; each uncertainty bound is 0–50%. These are software and mathematical checks, not physical experiments.
+The 14 tests cover tactile replay consistency, tactile input validation, the worked example, rule anchors, membership coverage, the analytical bound comparison, monotonicity, mass/friction scaling, total/per-finger convention, limit boundaries, invalid inputs, profile handling, and local HTTP integration. Supported mass range is 1–20,000 g; friction coefficient is 0.05–1.50; each uncertainty bound is 0–50%. These are software and mathematical checks, not physical experiments.
 
 | File | Purpose |
 |---|---|

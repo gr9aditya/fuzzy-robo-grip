@@ -50,3 +50,13 @@ h1,.held-object,.formula-box { overflow-wrap:anywhere; }
 @media(max-width:760px){.workbench{grid-template-columns:1fr;}.bench-controls{padding:19px;}.rig-art{max-height:245px;}.bench-title{padding:18px 18px 0;}}
 @media(prefers-reduced-motion:reduce){.contact-arrows,.finger{transition:none!important;}}
 
+
+.mode-nav {display:flex;gap:4px;margin:18px 0;padding:4px;width:fit-content;border-radius:9px;background:#e9efe9}
+.mode-nav button {padding:8px 14px;border:0;background:transparent;color:var(--green);border-radius:6px;font:600 13px 'Segoe UI',sans-serif}
+.mode-nav button[aria-pressed=true] {background:var(--green);color:#fff}
+#recordings {margin:36px 0}
+#runSelect {font:inherit;border:1px solid var(--line);padding:8px 13px;margin-bottom:16px;background:#fff;color:var(--ink);border-radius:6px}
+#frameNumber {margin-left:8px;color:var(--green)}
+#sampleSelect {accent-color:var(--green);padding:0}
+
+#tactileForm button {margin:14px 0;}

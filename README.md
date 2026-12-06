@@ -1,37 +1,21 @@
 # Fuzzy Robo Grip
 
-Fuzzy Robo Grip is a research and teaching prototype exploring fuzzy logic in
-robotic grasping. It contains two related but distinct parts: an interactive
-grip-force estimator and an evaluation of tactile slip-detection models.
+GripLab brings two questions about a grasp into one local application. Open **Grip estimator** to see the inward force required under assumed mass and friction. Open **Tactile slip evaluation** to inspect recorded sensor evidence, compare a Mamdani classifier with a decision tree and score a new pair of tactile features.
 
-## Project components
+## Run the combined app
 
-- **[GripLab](./app/README.md)** is a local Python web app that estimates the
-  total normal force for a stationary, symmetric two-finger grasp. It combines
-  a basic physics calculation with a transparent fuzzy interpolation of
-  user-supplied mass and friction uncertainty.
-- **[Tactile slip evaluation](./evaluation/README.md)** compares a decision
-  tree with a Mamdani fuzzy classifier on real uSkin tactile data. It reports
-  held-out experiment metrics and includes scripts for plots and an optional
-  human evaluation survey.
+From the repository root, use Python 3.12 for the full workbench.
 
-These components address different tasks: the tactile dataset evaluates slip
-classification; it does not validate GripLab's grip-force estimates or predict
-the force needed to hold a glass.
-
-## Quick start
-
-### Run GripLab
-
-Python 3.9 or later is recommended. No third-party packages are needed:
-
-```bash
-cd app
-python server.py
+```sh
+python -m pip install -r evaluation/requirements.txt
+python app/server.py
 ```
 
-GripLab opens locally at `http://127.0.0.1:8876`. See the [app guide](./app/README.md)
-for options and details about the assumptions and calculation.
+The browser opens at `http://127.0.0.1:8876`. The force estimator and recorded replay also run with the Python standard library alone. Live tactile scoring uses the fitted scaler and cutoff with the classifier in `evaluation/train_decision_tree.py`. The replay reads `evaluation/results/metrics.csv` and `test_predictions.csv`.
+
+Try **Pose2 / Exp7** in the tactile view. Compare the two models’ detections and false alarms, then move the slider to inspect individual decisions. The recordings come from a spool of solder. The glass, phone and box in the estimator use illustrative mass and friction assumptions.
+
+[Final report](submission/Fuzzy_Robo_Grip_Final_Report.pdf) · [Complete submission ZIP](submission/Fuzzy_Robo_Grip_Final_Implementation.zip) · [GripLab guide](app/README.md)
 
 ### Run the tactile evaluation
 

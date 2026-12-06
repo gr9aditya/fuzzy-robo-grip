@@ -4,6 +4,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
 import webbrowser
+from recordings import evaluation_directory, load_recordings, score_features
 from model import calculate, profiles
 
 ROOT = Path(__file__).parent
@@ -39,7 +40,14 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == '/api/profiles':
             self.send(200, profiles())
             return
-        assets = {'/grasp.js': ('grasp.js', 'text/javascript'), '/': ('index.html', 'text/html'), '/app.js': ('app.js', 'text/javascript'), '/style.css': ('style.css', 'text/css')}
+        if self.path == '/api/recordings':
+            results = evaluation_directory() / 'results'
+            try:
+                self.send(200, load_recordings(results))
+            except (OSError, KeyError, ValueError):
+                self.send(503, {'error': 'Could not read the evaluation result files.'})
+            return
+        assets = {'/recordings.js': ('recordings.js', 'text/javascript'), '/grasp.js': ('grasp.js', 'text/javascript'), '/': ('index.html', 'text/html'), '/app.js': ('app.js', 'text/javascript'), '/style.css': ('style.css', 'text/css')}
         if self.path not in assets:
             self.send(404, {'error': 'Not found.'})
             return
@@ -49,7 +57,7 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.local_request():
             return
-        if self.path != '/api/calculate':
+        if self.path not in ('/api/calculate', '/api/classify-slip'):
             self.send(404, {'error': 'Not found.'})
             return
         try:
@@ -59,8 +67,11 @@ class Handler(BaseHTTPRequestHandler):
             data = json.loads(self.rfile.read(length))
             if not isinstance(data, dict):
                 raise ValueError('Expected an object profile.')
-            result = calculate(data)
-        except (ValueError, TypeError, KeyError) as exc:
+            result = score_features(data) if self.path == '/api/classify-slip' else calculate(data)
+        except (ImportError, FileNotFoundError):
+            self.send(503, {'error': 'Live scoring requires evaluation/requirements.txt and the fitted model files. Install the packages in the Python environment running GripLab, then restart the app.'})
+            return
+        except (ValueError, TypeError, KeyError, OverflowError) as exc:
             self.send(400, {'error': str(exc)})
             return
         self.send(200, result)

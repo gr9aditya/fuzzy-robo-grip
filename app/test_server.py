@@ -46,12 +46,29 @@ class ServerTests(unittest.TestCase):
         for body in ('{', '[]', '{}'):
             self.assertEqual(self.request('POST', '/api/calculate', body)[0], 400)
 
+    def test_replay_of_published_run(self):
+        status, body = self.request('GET', '/api/recordings')
+        self.assertEqual(status, 200)
+        data = json.loads(body)
+        frames = [frame for run in data['runs'].values() for frame in run]
+        self.assertEqual(len(frames), 14942)
+        for column, (model, expected) in enumerate([
+            ('mamdani_fuzzy', (844, 778)), ('decision_tree', (3017, 5208))
+        ], start=1):
+            cutoff = data['models'][model]['threshold']
+            alarms = [frame[0] for frame in frames if frame[column] >= cutoff]
+            self.assertEqual((sum(alarms), alarms.count(0)), expected)
+
+    def test_invalid_tactile_features(self):
+        status, _ = self.request('POST', '/api/classify-slip', '{"shear_normal_ratio": -1}')
+        self.assertEqual(status, 400)
+
     def test_local_origin_and_host(self):
         self.assertEqual(self.request('GET', '/', headers={'Host':'example.com'})[0], 403)
         self.assertEqual(self.request('POST', '/api/calculate', '{}', {'Origin':'https://example.com'})[0], 403)
 
     def test_assets_and_path_boundary(self):
-        for path in ('/', '/style.css', '/app.js', '/grasp.js'):
+        for path in ('/', '/style.css', '/app.js', '/grasp.js', '/recordings.js'):
             status, body = self.request('GET', path)
             self.assertEqual(status, 200)
             self.assertTrue(body)
