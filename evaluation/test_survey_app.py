@@ -78,6 +78,19 @@ class SurveyAppTests(unittest.TestCase):
         self.assertAlmostEqual(scores["participant_unsure_rate"], 1 / 3)
         self.assertAlmostEqual(scores["decision_tree_accuracy"], 2 / 3)
         self.assertAlmostEqual(scores["mamdani_fuzzy_accuracy"], 1 / 3)
+        self.assertEqual(scores["definite_count"], 2)
+        self.assertEqual(scores["participant_correct"], 2)
+        self.assertEqual(scores["decision_tree_matched_correct"], 1)
+        self.assertEqual(scores["mamdani_fuzzy_matched_correct"], 1)
+        self.assertEqual(scores["decision_tree_correct"], 2)
+        self.assertEqual(scores["mamdani_fuzzy_correct"], 1)
+        for answer in answers:
+            answer["human_answer"] = None
+        abstentions = score_answers(cases, answers)
+        self.assertEqual(abstentions["definite_count"], 0)
+        self.assertTrue(np.isnan(abstentions["participant_accuracy"]))
+        self.assertEqual(abstentions["decision_tree_matched_correct"], 0)
+        self.assertEqual(abstentions["decision_tree_correct"], 2)
 
     def test_sample_count_must_be_even(self) -> None:
         with self.assertRaisesRegex(ValueError, "even"):

@@ -10,3 +10,4 @@ venv/
 .DS_Store
 Thumbs.db
 /evaluation/data/slipDataset_SpoolSolder_tactile.h5
+/evaluation/rerun/

@@ -27,12 +27,10 @@ repository root:
 cd evaluation
 python -m pip install -r requirements.txt
 python train_decision_tree.py
+python plot_evaluation.py --run-dir rerun
 ```
 
-The first run downloads the default dataset. To choose another supported
-dataset, pass `--dataset brush`, `--dataset screwdriver`, or `--dataset all`.
-See the [evaluation guide](./evaluation/README.md) for plotting results and
-running the optional survey.
+Training writes the new predictions and metrics to `evaluation/rerun/`. The plotting command reads that run and writes its figures alongside it. GripLab and the pilot use the published predictions in `evaluation/results/`. The submission ZIP includes the spool recording and a pinned environment for reproducing the evaluation. A source checkout downloads the recording on first use. See the [evaluation guide](./evaluation/README.md) for the other supported objects and the survey instructions.
 
 ## Scope and limitations
 

@@ -6,7 +6,7 @@ The grip estimator and saved-recording viewer run offline using Python’s stand
 
 ## Run the app
 
-On Windows, double-click **Launch GripLab.cmd**. Keep the server console open while using the app. The launcher uses installed Python, or this computer's bundled Codex Python if available.
+On Windows, double-click **Launch GripLab.cmd** and keep its console open. The launcher first uses an activated Python environment, then looks for a `.venv` in the app or project directory. Installing the evaluation packages in the project’s `.venv` enables live tactile scoring when you double-click the launcher.
 
 Alternatively, open a terminal in this folder and run:
 

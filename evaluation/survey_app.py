@@ -39,7 +39,7 @@ def build_survey_cases(
     if len(prediction_rows) != len(test_indices):
         raise ValueError(
             "Prediction rows do not match the held-out test split. "
-            "Run train_decision_tree.py again before starting the survey."
+            "Restore the archived spool predictions under evaluation/results/."
         )
 
     detector = MamdaniSlipDetector().fit(features[train_indices])
@@ -56,7 +56,7 @@ def build_survey_cases(
         ):
             raise ValueError(
                 "Saved predictions do not match the current dataset split. "
-                "Run train_decision_tree.py again before starting the survey."
+                "Use the archived spool predictions and their original dataset."
             )
         aligned_cases.append(
             {
@@ -96,7 +96,7 @@ def load_survey_cases(sample_count: int = DEFAULT_SAMPLE_COUNT) -> list[dict[str
     """Load the same fixed-seed, experiment-separated test set as the benchmark."""
     if not PREDICTION_PATH.is_file():
         raise FileNotFoundError(
-            "Model predictions were not found. Run `python train_decision_tree.py` first."
+            "Restore evaluation/results/test_predictions.csv from the project repository or submission ZIP."
         )
 
     dataset_path = download_dataset("spool_solder", ROOT / "data")
@@ -207,6 +207,12 @@ def score_answers(
     scores["participant_unsure_rate"] = float(
         sum(answer["human_answer"] is None for answer in answers) / len(answers)
     )
+    scores["definite_count"] = len(included)
+    scores["participant_correct"] = int(np.sum(actual[included] == predictions["participant"]))
+    for model_name in ("decision_tree", "mamdani_fuzzy"):
+        correct = actual == predictions[model_name]
+        scores[f"{model_name}_correct"] = int(correct.sum())
+        scores[f"{model_name}_matched_correct"] = int(correct[included].sum())
     return scores
 
 
@@ -343,17 +349,26 @@ def main() -> None:
             st.success(f"Anonymous responses saved to `{response_path}`.")
 
     summary = score_answers(survey_cases, answers)
-    unsure_rate = summary["participant_unsure_rate"]
-    participant_accuracy = summary["participant_accuracy"]
-    st.write(
-        f"You selected **Not sure** for {unsure_rate:.0%} of cases. "
-        f"Accuracy on your definite answers: "
-        f"**{participant_accuracy:.0%}**."
-    )
-    st.caption(
-        "The table below reveals the reference labels and model answers. "
-        "A human ‘Not sure’ answer is excluded from human accuracy."
-    )
+    definite = summary["definite_count"]
+    total = len(answers)
+    st.write(f"You answered {definite} of {total} cases with a definite label "
+             f"and selected **Not sure** on {total - definite}.")
+    if definite:
+        st.subheader("Accuracy on the same answered cases")
+        columns = st.columns(3)
+        for column, (label, key) in zip(columns, (
+            ("Your answers", "participant_correct"),
+            ("Decision tree", "decision_tree_matched_correct"),
+            ("Mamdani fuzzy", "mamdani_fuzzy_matched_correct"),
+        ), strict=True):
+            count = summary[key]
+            column.metric(label, f"{count}/{definite} ({count / definite:.0%})")
+    else:
+        st.info("Accuracy on answered cases is undefined because every response was Not sure.")
+    st.write(f"Across all {total} cases, the decision tree correctly classified "
+             f"{summary['decision_tree_correct']}/{total} and the Mamdani detector "
+             f"correctly classified {summary['mamdani_fuzzy_correct']}/{total}.")
+    st.caption("The table shows the reference labels and model decisions in the order you saw the cases.")
     comparison_rows = []
     for answer_number, answer in enumerate(answers, start=1):
         case = survey_cases[int(answer["case_index"])]
@@ -379,14 +394,6 @@ def main() -> None:
         )
     st.dataframe(comparison_rows, width="stretch", hide_index=True)
 
-    comparison = st.columns(3)
-    for column, model_name, label in zip(
-        comparison,
-        ("participant", "decision_tree", "mamdani_fuzzy"),
-        ("Your accuracy", "Decision-tree accuracy", "Mamdani accuracy"),
-        strict=True,
-    ):
-        column.metric(label, f"{summary[f'{model_name}_accuracy']:.0%}")
     if st.button("Start a new anonymous session"):
         for key in (
             "survey_started",

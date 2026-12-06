@@ -236,28 +236,58 @@ def plot_metric_comparison(metrics_path: Path, output_dir: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--run-dir", type=Path,
+        help="Read a run's predictions and metrics together. Defaults to rerun if trained, otherwise results.",
+    )
+    parser.add_argument(
         "--predictions",
         type=Path,
-        default=ROOT / "results" / "test_predictions.csv",
+        help="Override the test predictions CSV.",
     )
     parser.add_argument(
         "--metrics",
         type=Path,
-        default=ROOT / "results" / "metrics.csv",
+        help="Override the metrics CSV.",
     )
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=ROOT / "results" / "figures",
+        help="Override the generated figures directory.",
     )
     args = parser.parse_args()
 
-    labels, model_data = validate_predictions(load_csv(args.predictions))
-    plot_precision_recall(labels, model_data, args.output_dir)
-    plot_roc(labels, model_data, args.output_dir)
-    plot_confusion_matrices(labels, model_data, args.output_dir)
-    plot_metric_comparison(args.metrics, args.output_dir)
-    print(f"Saved report figures (PNG and PDF) to {args.output_dir}")
+    rerun = ROOT / "rerun"
+    archive = ROOT / "results"
+    explicit_csv = args.predictions or args.metrics
+    run_dir = args.run_dir
+    if run_dir is None:
+        if explicit_csv is not None:
+            run_dir = explicit_csv.parent
+        elif (rerun / "metrics.csv").exists() or (rerun / "test_predictions.csv").exists():
+            run_dir = rerun
+        else:
+            run_dir = archive
+    predictions_path = args.predictions or run_dir / "test_predictions.csv"
+    metrics_path = args.metrics or run_dir / "metrics.csv"
+    output_dir = args.output_dir or (
+        (rerun if run_dir.resolve() == archive else run_dir) / "figures"
+    )
+    labels, model_data = validate_predictions(load_csv(predictions_path))
+    metric_rows = load_csv(metrics_path)
+    for row in metric_rows:
+        name = {"decision_tree": "Decision tree", "mamdani_fuzzy": "Mamdani fuzzy"}.get(row["model"])
+        if name:
+            scores, predictions = model_data[name].T
+            if int(row["test_samples"]) != len(labels) or not np.array_equal(
+                scores >= float(row["threshold"]), predictions
+            ):
+                raise ValueError(f"Metrics and predictions disagree for {name}. Select files from one run.")
+    plot_precision_recall(labels, model_data, output_dir)
+    plot_roc(labels, model_data, output_dir)
+    plot_confusion_matrices(labels, model_data, output_dir)
+    plot_metric_comparison(metrics_path, output_dir)
+    print(f"Read {predictions_path} and {metrics_path}")
+    print(f"Saved report figures (PNG and PDF) to {output_dir}")
 
 
 if __name__ == "__main__":

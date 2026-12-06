@@ -8,12 +8,16 @@ function showFrame() {
   const index = Number(sampleSelect.value) - 1;
   const frame = frames[index];
   $('frameNumber').textContent = (index+1).toLocaleString()+' of '+frames.length.toLocaleString();
+  sampleSelect.setAttribute('aria-valuetext', $('frameNumber').textContent);
   $('referenceLabel').textContent = frame[0] ? 'Slip' : 'No slip';
   $('frameModels').innerHTML = modelNames.map(([key,name],i)=>{
     const model=recordings.models[key];
     const score=frame[i+1];
     const alarm=score>=model.threshold;
-    return `<tr><th scope="row">${name}</th><td>${score.toFixed(5)}</td><td>${model.threshold.toFixed(5)}</td><td>${alarm?'Slip':'No slip'}</td><td>${alarm===Boolean(frame[0])?'Correct':alarm?'False alarm':'Missed slip'}</td></tr>`;
+    const correct = alarm === Boolean(frame[0]);
+    const outcome = correct ? 'Correct' : alarm ? 'False alarm' : 'Missed slip';
+    const style = correct ? 'correct' : alarm ? 'false-alarm' : 'missed';
+    return `<tr><th scope="row">${name}</th><td>${score.toFixed(5)}</td><td>${model.threshold.toFixed(5)}</td><td>${alarm?'Slip':'No slip'}</td><td class="outcome ${style}">${outcome}</td></tr>`;
   }).join('');
 }
 function showRun() {
@@ -46,7 +50,9 @@ async function openRecordings() {
     recordings=data;
     runSelect.replaceChildren(...Object.keys(data.runs).map(run=>new Option(run.split('/').slice(-2).join(' / '),run)));
     $('replayControls').hidden=false;
-    $('replayStatus').textContent='';
+    const trials = Object.values(data.runs);
+    const samples = trials.reduce((total, trial) => total + trial.length, 0);
+    $('replayStatus').textContent = `${trials.length} held-out grasps · ${samples.toLocaleString()} recorded samples`;
     showRun();
   } catch(error) { $('replayStatus').textContent=error.message; }
 }
@@ -70,7 +76,12 @@ $('tactileForm').onsubmit=async event=>{
                            relative_shear_change:Number($('shearChange').value)})});
     const data=await response.json();
     if(!response.ok) throw new Error(data.error || 'Scoring failed.');
-    $('liveScore').textContent=data.label+' · score '+data.score.toFixed(6)+' · cutoff '+data.threshold.toFixed(6);
+    const featureNames = {shear_normal_ratio: 'shear-to-normal ratio', relative_shear_change: 'relative shear change'};
+    const clipped = (data.clipped_features || []).map(key => featureNames[key] || key);
+    const message = `${data.label} · score ${data.score.toFixed(6)} · cutoff ${data.threshold.toFixed(6)}`;
+    $('liveScore').textContent = clipped.length
+      ? message + '. Scoring used the training-range limit for ' + clipped.join(' and ') + '.'
+      : message;
   } catch(error) {
     $('liveScore').textContent=error.message;
   } finally {

@@ -1,6 +1,6 @@
 # Tactile slip detection: decision tree vs. Mamdani fuzzy system
 
-**View this evaluation in GripLab.** From the repository root, run `python app/server.py` and open **Tactile slip evaluation**. Inspect the saved decisions for each grasp, or install the dependencies below to score two raw-derived tactile features with the fitted Mamdani model. The viewer and training pipeline use the same results and classifier.
+**View this evaluation in GripLab.** From the repository root, run `python app/server.py` and open **Tactile slip evaluation**. Inspect the archived predictions for each grasp. Installing the dependencies below also enables scoring two features with the fitted Mamdani model. The score includes the names of any features clipped at their fitted training bounds.
 
 
 This project compares two ways to classify **slip vs. no slip** from the real
@@ -35,7 +35,7 @@ Run these commands in the container terminal:
 ```bash
 python -m unittest discover -v
 python train_decision_tree.py
-python plot_evaluation.py
+python plot_evaluation.py --run-dir rerun
 python -m streamlit run survey_app.py
 ```
 
@@ -54,24 +54,28 @@ python -m pip install -r requirements.txt
 python train_decision_tree.py
 ```
 
-The first run downloads the spool-of-solder HDF5 dataset (about 143 MB) from
-GitHub into `data/`. The source files are Git LFS-backed; the script downloads
-the actual HDF5 data rather than the small Git LFS pointer file. Select another
-object or all three objects with:
+The complete submission ZIP includes the original spool-of-solder HDF5 file
+(about 143 MB) in `data/`. A repository checkout downloads it from the pinned
+upstream dataset revision on first use. After installation, the bundled file
+is sufficient for the spool evaluation and survey offline. Select other objects
+and keep their results in separate directories with the following commands.
 
 ```bash
-python train_decision_tree.py --dataset brush
-python train_decision_tree.py --dataset screwdriver
-python train_decision_tree.py --dataset all
+python train_decision_tree.py --dataset brush --output-dir rerun/brush
+python train_decision_tree.py --dataset screwdriver --output-dir rerun/screwdriver
+python train_decision_tree.py --dataset all --output-dir rerun/all
 ```
 
-`--data-dir`, `--output-dir`, and `--seed` can also be supplied. Dataset files
-and generated results are ignored by Git.
+Use `--data-dir` for another recording location and `--seed` for a different
+split. The default train command writes `rerun/metrics.csv` and
+`rerun/test_predictions.csv`. GripLab and the survey use the archived files
+under `results/`. Use `--output-dir` to keep multiple fresh runs for comparison.
 
 ## What is compared
 
-- **Inputs:** per-sample mean shear-to-normal-force ratio and relative change
-  in shear readings, derived from the sensor's 18 pins and three axes. Samples
+- **Inputs:** mean shear magnitude divided by mean absolute normal signal,
+  and mean absolute change in pin shear magnitude divided by the current mean
+  absolute normal signal. Both are calculated across 18 three-axis pins. Samples
   with labels 2, 3, or 6 are excluded. Labels 1 and 5 mean slip; labels 0 and 4
   mean no slip.
 - **Decision tree:** a shallow, class-balanced scikit-learn classifier.
@@ -84,23 +88,24 @@ and generated results are ignored by Git.
   validation-only threshold to maximize slip F1, then are evaluated on the same
   held-out test experiments.
 - **Results:** `results/metrics.csv` contains accuracy, balanced accuracy,
-  precision, recall, F1, PR-AUC, ROC-AUC, and the selected threshold.
-  `results/test_predictions.csv` contains test labels and continuous scores for
-  both models.
+  precision, recall, F1, average precision (AP), ROC AUC, and the selected
+  threshold for the archived spool run. `results/test_predictions.csv` contains
+  its test labels, scores and binary decisions. Fresh runs use the same schema.
 
 ## Create evaluation figures
 
-After running the model comparison, generate publication-quality PNG and
-vector PDF charts from the saved test predictions and metrics:
+Generate PNG and vector PDF charts for a fresh run from the same directory
+as the training command.
 
 ```bash
-python plot_evaluation.py
+python plot_evaluation.py --run-dir rerun
 ```
 
-By default, the script saves precision–recall curves, an ROC curve, side-by-side
-confusion matrices, and a metric comparison chart under `results/figures/`.
-The curves are calculated from test scores; confusion matrices and metric
-values use the validation-selected thresholds recorded with the results.
+The generated figures appear in `rerun/figures/`. With no arguments, plotting
+uses `rerun/` when it contains run outputs and otherwise reads `results/`.
+To regenerate the archived figures in their own new directory, run
+`python plot_evaluation.py --run-dir results --output-dir rerun/archive_figures`.
+Curves use the continuous test scores. The confusion matrices use thresholded decisions.
 
 ## Run the human evaluation survey
 
@@ -111,8 +116,7 @@ model predictions are only revealed after all answers are submitted.
 
 ```bash
 python -m pip install -r requirements.txt
-python train_decision_tree.py
-streamlit run survey_app.py
+python -m streamlit run survey_app.py --server.address 127.0.0.1
 ```
 
 Open the local URL printed by Streamlit. The app does not collect names or
@@ -123,12 +127,14 @@ machine running the app and should be handled as research data. The default
 survey is local-only; hosting it publicly requires a hosting service, persistent
 storage, and suitable participant/privacy information.
 
-Each survey uses the same fixed set of 20 held-out samples (10 per class) with
+The survey reads archived spool predictions directly. Each survey uses the same
+fixed set of 20 held-out samples (10 per class) with
 their display order shuffled per participant. This balanced sample is useful
-for comparing slip and no-slip judgments, but its accuracy is not an estimate
-of performance at the dataset's natural slip frequency.
+for comparing slip and no-slip judgments. After completion the interface
+compares the participant and both models on the same definitely answered
+cases and gives both model counts across all 20.
 
-Because slip labels are relatively rare, compare recall, precision, F1, and
-PR-AUC rather than relying on accuracy alone. The dataset was collected with a
+Because slip labels are relatively rare, interpret recall, precision, F1 and
+AP alongside accuracy. The dataset was collected with a
 specific tactile sensor and robot setup; results do not directly transfer to a
 glass-handling gripper.

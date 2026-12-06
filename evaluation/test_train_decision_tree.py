@@ -5,6 +5,7 @@ from pathlib import Path
 import h5py
 import numpy as np
 
+from predict_mamdani import score_features
 from train_decision_tree import (
     MamdaniSlipDetector,
     features_from_experiment,
@@ -14,6 +15,15 @@ from train_decision_tree import (
 
 
 class TactileSlipPipelineTests(unittest.TestCase):
+    def test_packaged_detector_reports_clipped_features(self) -> None:
+        result = score_features(1.952123393263077, 0.0006722478314045815)
+        self.assertEqual(result["label"], "slip")
+        self.assertAlmostEqual(result["score"], 0.3124979558545914)
+        self.assertEqual(result["clipped_features"], [])
+        high_change = score_features(1.99, 0.002)
+        self.assertEqual(high_change["clipped_features"], ["relative_shear_change"])
+        self.assertAlmostEqual(high_change["score"], score_features(1.99, 0.1)["score"])
+
     def test_feature_extraction_returns_finite_interpretable_features(self) -> None:
         raw_data = np.ones((18, 3, 4), dtype=float)
         raw_data[:, 0, :] = np.array([1.0, 2.0, 3.0, 4.0])

@@ -29,7 +29,7 @@ from sklearn.tree import DecisionTreeClassifier
 ROOT = Path(__file__).resolve().parent
 DATASET_URL = (
     "https://media.githubusercontent.com/media/"
-    "ARQ-CRISP/slip_detection_dataset_2021/main/data/"
+    "ARQ-CRISP/slip_detection_dataset_2021/a536ee3301af0566218782b00de334b6a6630979/data/"
 )
 DATASETS = {
     "spool_solder": "slipDataset_SpoolSolder_tactile.h5",
@@ -304,7 +304,8 @@ def main() -> None:
         help="Object dataset to use; 'all' downloads and combines all three objects.",
     )
     parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
-    parser.add_argument("--output-dir", type=Path, default=ROOT / "results")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "rerun",
+                        help="Directory for this training run (default: evaluation/rerun).")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
 
@@ -355,7 +356,7 @@ def main() -> None:
             f"precision={metrics['precision']:.3f} "
             f"recall={metrics['recall']:.3f} "
             f"balanced_accuracy={metrics['balanced_accuracy']:.3f} "
-            f"PR-AUC={metrics['average_precision']:.3f} "
+            f"AP={metrics['average_precision']:.3f} "
             f"threshold={threshold:.3f}"
         )
 

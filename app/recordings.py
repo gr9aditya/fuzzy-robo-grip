@@ -7,18 +7,34 @@ from pathlib import Path
 
 def load_recordings(directory: Path):
     models = {}
+    expected_samples = {}
     with (directory / 'metrics.csv').open(newline='', encoding='utf-8') as source:
         for row in csv.DictReader(source):
             models[row['model']] = {key: float(row[key]) for key in
                                     ('threshold', 'precision', 'recall', 'f1')}
+            expected_samples[row['model']] = int(row['test_samples'])
+    model_order = ('mamdani_fuzzy', 'decision_tree')
+    if any(name not in models for name in model_order):
+        raise ValueError('The recordings require metrics for both detectors.')
     runs = {}
     with (directory / 'test_predictions.csv').open(newline='', encoding='utf-8') as source:
         for row in csv.DictReader(source):
+            truth = int(row['true_slip'])
+            if truth not in (0, 1):
+                raise ValueError('Invalid tactile reference label.')
+            frame = [truth]
+            for name in model_order:
+                score = float(row[f'{name}_score'])
+                stored = int(row[f'{name}_prediction'])
+                if not math.isfinite(score) or stored != int(score >= models[name]['threshold']):
+                    raise ValueError(f'Saved decisions and thresholds disagree for {name}.')
+                frame.append(score)
             frames = runs.setdefault(row['experiment'], [])
-            frames.append([int(row['true_slip']), float(row['mamdani_fuzzy_score']),
-                           float(row['decision_tree_score'])])
+            frames.append(frame)
+    count = sum(len(frames) for frames in runs.values())
+    if not count or any(expected_samples[name] != count for name in model_order):
+        raise ValueError('Tactile predictions and metrics have different test sample counts.')
     return {'models': models, 'runs': runs}
-
 
 
 def evaluation_directory():
@@ -34,9 +50,8 @@ def score_features(data):
     directory = str(evaluation_directory())
     if directory not in sys.path:
         sys.path.insert(0, directory)
-    from predict_mamdani import load_model
-    import numpy as np
+    from predict_mamdani import score_features as score_fitted_model
 
-    detector, threshold = load_model()
-    score = float(detector.predict_score(np.array([values], dtype=float))[0])
-    return {'score': score, 'threshold': threshold, 'label': 'Slip' if score >= threshold else 'No slip'}
+    result = score_fitted_model(*values)
+    result['label'] = result['label'].capitalize()
+    return result

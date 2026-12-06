@@ -23,7 +23,7 @@ function step(number){
 function icon(id){
   const drawings = {
     glass:'<path d="M15 12h34l-4 47H19z"/><path d="M16 18h32M21 53h22"/>',
-    filled_glass:'<path d="M15 12h34l-4 47H19z"/><path d="M18 31h28l-2 25H20z" fill="#dbe9e0"/><path d="M18 31q7-4 14 0t14 0"/>',
+    filled_glass:'<path d="M15 12h34l-4 47H19z"/><path d="M18 31h28l-2 25H20z" fill="#c9e7ff"/><path d="M18 31q7-4 14 0t14 0"/>',
     phone:'<rect x="17" y="6" width="31" height="57" rx="5"/><path d="M26 12h13M29 57h7"/>',
     box:'<path d="M8 25l24-13 24 13v27L32 65 8 52zM8 25l24 13 24-13M32 38v27M20 19l24 13"/>'
   };
@@ -55,7 +55,7 @@ async function loadProfiles(){
     for(const profile of profileList){
       const button=document.createElement('button');
       button.type='button';button.className='profile';
-      button.innerHTML=`<span class="object-icon">${icon(profile.id)}</span><strong>${escapeHTML(profile.name)}</strong>`;
+      button.innerHTML=`<span class="object-icon">${icon(profile.id)}</span><span><strong>${escapeHTML(profile.name)}</strong><span class="preset-mass">${profile.mass_g} g</span></span>`;
       button.dataset.id=profile.id;
       button.addEventListener('click',()=>selectSpecimen(profile));
       $('profiles').append(button);
@@ -78,10 +78,11 @@ $('name').oninput=()=>{$('reviewName').textContent=$('name').value;};
 $('objectForm').addEventListener('input',e=>{currentResult=null;e.target.removeAttribute('aria-invalid');$('formError').textContent='';});
 
 function chart(degrees, bound){
-  const colors=['#1d6553','#6976bd','#b26d37'];
+  const colors=['#1556a0','#7042a2','#8b4c17'];
+  const lines=['','7 3','2 3'];
   const paths=['M30 25 L180 125 L330 125','M30 125 L180 25 L330 125','M30 125 L180 125 L330 25'];
   const x=30+bound/50*300;
-  return `<svg viewBox="0 0 360 165" role="img" aria-label="Membership degrees at ${bound} percent: low ${fmt(degrees[0])}, medium ${fmt(degrees[1])}, high ${fmt(degrees[2])}"><path d="M30 20v105h300" fill="none" stroke="#c6d1c8"/><text x="8" y="29" font-size="10" fill="#62756e">1</text><text x="8" y="128" font-size="10" fill="#62756e">0</text>${paths.map((p,i)=>`<path d="${p}" fill="none" stroke="${colors[i]}" stroke-width="2.5"/>`).join('')}<path d="M${x} 20V125" stroke="#18352f" stroke-dasharray="4 3"/>${degrees.map((d,i)=>`<circle cx="${x}" cy="${125-d*100}" r="4" fill="${colors[i]}" stroke="white"/>`).join('')}<text x="24" y="148" font-size="11" fill="#62756e">0%</text><text x="169" y="148" font-size="11" fill="#62756e">25%</text><text x="316" y="148" font-size="11" fill="#62756e">50%</text></svg><div class="membership-legend">${degrees.map((d,i)=>`<span style="color:${colors[i]}">${['Low','Medium','High'][i]} <b>${fmt(d)}</b></span>`).join('')}</div>`;
+  return `<svg viewBox="0 0 360 165" role="img" aria-label="Membership degrees at ${bound} percent: low ${fmt(degrees[0])}, medium ${fmt(degrees[1])}, high ${fmt(degrees[2])}"><path d="M30 20v105h300" fill="none" stroke="#aebed0"/><text x="8" y="29" font-size="10" fill="#4d6076">1</text><text x="8" y="128" font-size="10" fill="#4d6076">0</text>${paths.map((p,i)=>`<path d="${p}" fill="none" stroke="${colors[i]}" stroke-width="2.5" stroke-dasharray="${lines[i]}"/>`).join('')}<path d="M${x} 20V125" stroke="#162b44" stroke-dasharray="4 3"/>${degrees.map((d,i)=>`<circle cx="${x}" cy="${125-d*100}" r="4" fill="${colors[i]}" stroke="white"/>`).join('')}<text x="24" y="148" font-size="11" fill="#4d6076">0%</text><text x="169" y="148" font-size="11" fill="#4d6076">25%</text><text x="316" y="148" font-size="11" fill="#4d6076">50%</text></svg><div class="membership-legend">${degrees.map((d,i)=>`<span style="color:${colors[i]}">${['Low','Medium','High'][i]} <b>${fmt(d)}</b></span>`).join('')}</div>`;
 }
 
 function render(r){
