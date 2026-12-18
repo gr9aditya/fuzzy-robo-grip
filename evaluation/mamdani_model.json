@@ -1,0 +1,8 @@
+{
+  "model": "MamdaniSlipDetector",
+  "training_dataset": "ARQ-CRISP spool of solder, grouped split seed 42",
+  "feature_order": ["shear_normal_ratio", "relative_shear_change"],
+  "feature_min": [1.8361924147503577, 0.00006579428625819388],
+  "feature_max": [1.9948777712238401, 0.0019845365244218214],
+  "threshold": 0.16580546996215564
+}
